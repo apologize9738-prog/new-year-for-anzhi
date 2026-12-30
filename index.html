@@ -92,7 +92,7 @@ async function enableAudio(){
  if(!AC){alert('当前浏览器不支持烟花音效');return false;}
  if(!audioCtx){audioCtx=new AC();masterGain=audioCtx.createGain();masterGain.gain.value=0.95;masterGain.connect(audioCtx.destination);}
  if(audioCtx.state==='suspended')await audioCtx.resume();
- masterGain.gain.setTargetAtTime(0.75,audioCtx.currentTime,0.04);
+ masterGain.gain.setTargetAtTime(0.95,audioCtx.currentTime,0.04);
  soundEnabled=true;return true;
 }
 function playFireworkSound(){
@@ -118,7 +118,7 @@ document.getElementById('sound').addEventListener('click',async()=>{
  const button=document.getElementById('sound');
  if(!soundEnabled){
   const ok=await enableAudio();if(!ok)return;
-  try{song.volume=0.50;song.currentTime=0;await song.play();}
+  try{song.volume=0.45;song.currentTime=0;await song.play();}
   catch(e){soundEnabled=false;masterGain.gain.setTargetAtTime(0,audioCtx.currentTime,.04);alert('歌曲暂时无法播放，请确认 music.m4a 已和 index.html 一起上传。');return;}
   button.textContent='关闭歌曲 + 烟花声 ♫';playFireworkSound();
  }else{
